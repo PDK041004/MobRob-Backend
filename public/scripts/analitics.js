@@ -1,10 +1,6 @@
 // const API_BASE = "http://localhost:8000";
 const API_BASE = "https://mobrob-backend.onrender.com";
 
-document.getElementById("returnBtn").addEventListener("click", async () => {
-   location = "/";
-});
-
 let allRecords = [];
 const charts = {};
 
@@ -13,6 +9,7 @@ const charts = {};
    const rangeSelect = document.getElementById("rangeSelect");
    const sortSelect = document.getElementById("sortSelect");
    const refreshBtn = document.getElementById("refreshBtn");
+   const returnBtn = document.getElementById("returnBtn");
    const statusMessage = document.getElementById("statusMessage");
 
    function createLineChart(canvasId, label, color) {
@@ -175,5 +172,8 @@ const charts = {};
    rangeSelect.addEventListener("change", renderView);
    sortSelect.addEventListener("change", renderView);
    refreshBtn.addEventListener("click", fetchTelemetries);
+   returnBtn.addEventListener("click", () => {
+      location = "/";
+   });
 
    fetchTelemetries();
