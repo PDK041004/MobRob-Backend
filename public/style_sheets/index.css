@@ -264,7 +264,7 @@ body {
    }
 
    .d-pad {
-      top: 400px;
+      top: 330px;
       left: 10px;
    }
 
@@ -281,6 +281,7 @@ body {
 
    .status-display {
       width: 330px;
+      top: 275px;
    }
 
    .status-display div {
@@ -289,24 +290,25 @@ body {
    }
 
    .mode {
-      width: 330px;
+      width: 689px;
       top: 170px;
    }
 
    .mode button {
-      width: 100px;
+      width: 200px;
       font-size: 16px;
       font-weight: bold;
    }
 
    .mode select {
+      width: 400px;
       font-size: 16px;
       font-weight: bold;
    }
 
    .speed-slider {
       width: 689px;
-      top: 710px;
+      top: 630px;
    }
 
    .speed-slider div {

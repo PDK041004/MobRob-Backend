@@ -5,4 +5,6 @@ const telemetryController = require(path.join(__dirname, "..", "..", "controller
 
 router.get("/get-latest", telemetryController.getLatestTelemetry);
 
+router.get("/get-all", telemetryController.getAllTelemetries);
+
 module.exports = router;
