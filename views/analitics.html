@@ -6,6 +6,7 @@
    <title>Mobile Robot Telemetry Analytics</title>
    <link rel="stylesheet" href="/public/style_sheets/analitics.css">
    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
+   <script src="/public/scripts/analitics.js"></script>
 </head>
 <body>
    <div class="page">
@@ -107,9 +108,9 @@
     </section>
   </div>
 
-  <script>
-   const API_BASE = "http://localhost:8000";
-   // const API_BASE = "https://mobrob-backend.onrender.com";
+  <!-- <script>
+   // const API_BASE = "http://localhost:8000";
+   const API_BASE = "https://mobrob-backend.onrender.com";
 
    document.getElementById("returnBtn").addEventListener("click", async () => {
       location = "/";
@@ -287,6 +288,6 @@
     refreshBtn.addEventListener("click", fetchTelemetries);
 
     fetchTelemetries();
-  </script>
+  </script> -->
 </body>
 </html>
