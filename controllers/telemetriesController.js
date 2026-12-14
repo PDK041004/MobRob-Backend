@@ -12,27 +12,6 @@ const getLatestTelemetry = async (req, res) => {
    }
 };
 
-const createTelemetry = async (req, res) => {
-   const { robotID, temperature, humidity, distance } = req.body;
-   if(!robotID) return res.status(400).json({ message: "robotID is required!" });
-
-   try {
-      const newTelemetry = await Telemetry.create({
-         'robotID': robotID,
-         'temperature': temperature,
-         'humidity': humidity,
-         'distance': distance
-      });
-
-      console.log(newTelemetry);
-      res.status(201).json({ message: 'New telemetry created.', telemetry: newTelemetry });
-   } catch (error) {
-      console.error(error);
-      res.status(500).json({ message: "Error creating telemetry" });
-   }
-}
-
 module.exports = {
-   getLatestTelemetry,
-   createTelemetry
+   getLatestTelemetry
 };

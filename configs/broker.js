@@ -15,7 +15,6 @@ const mqttClient = mqtt.connect(process.env.MQTT_URL, {
 const robotId = "r001";
 const telemetryTopic = `robot/${robotId}/telemetry`;
 const stateTopic = `robot/${robotId}/state`;
-const commandTopic = `robot/${robotId}/command`;
 
 /* <========== MQTT Connection Callback ==========> */
 mqttClient.on("connect", () => {
@@ -29,7 +28,7 @@ mqttClient.on("connect", () => {
       }
    });
 
-/* <==========  Subscribe To State Topic ==========> */
+   // Subscribe To State Topic
    mqttClient.subscribe(stateTopic, { qos: 1 }, (err) => {
       if (err) {
          console.error("MQTT subscribe error:", err);
@@ -53,9 +52,9 @@ mqttClient.on("reconnect", () => {
 /* <========== MQTT Message Callback ==========> */
 mqttClient.on('message', async (topic, payload) => {
    
-   const parts = topic.split('/');
-   const robotId = parts[1] || 'unknown';
-   const type = parts[2] || 'unknown';
+   const tokens = topic.split('/');
+   const robotId = tokens[1] || 'unknown';
+   const type = tokens[2] || 'unknown';
    const info = payload.toString().split(';')
 
    // Create telemetry data object based on schema

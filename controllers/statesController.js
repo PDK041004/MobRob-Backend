@@ -12,26 +12,6 @@ const getLatestState = async (req, res) => {
    }
 };
 
-const createState = async (req, res) => {
-   const { robotID, autoPilot, speed } = req.body;
-   if(!robotID) return res.status(400).json({ message: "robotID is required!" });
-
-   try {
-      const newState = await State.create({
-         'robotID': robotID,
-         'autoPilot': autoPilot,
-         'speed': speed
-      });
-
-      console.log(newState);
-      res.status(201).json({ message: 'New state created.', state: newState });
-   } catch (error) {
-      console.error(error);
-      res.status(500).json({ message: "Error creating state" });
-   }
-}
-
 module.exports = {
-   getLatestState,
-   createState
+   getLatestState
 };
