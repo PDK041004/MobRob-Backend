@@ -33,13 +33,13 @@ app.use("/state", require(path.join(__dirname, "routes", "api", "state")));
 app.all("{*all}", (req, res) => {
    res.status(404);
    if(req.accepts('html')) {
-      res.sendFile(path.join(__dirname, "../..", "frontend/src/views/not_found.html"));
+      res.sendFile(path.join(__dirname, "views/not_found.html"));
    }
 });
 
 mongoose.connection.once("open", () => {
    app.listen(port, () => {
-      console.log(`Server is listening at: http://localhost:${port}/control-panel`);
+      console.log(`Server is listening at: http://localhost:${port}`);
    });
 })
 //_
