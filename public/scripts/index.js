@@ -1,5 +1,9 @@
-// const API_BASE = "http://localhost:8000";
-const API_BASE = "https://mobrob-backend.onrender.com";
+const API_BASE = "http://localhost:8000";
+// const API_BASE = "https://mobrob-backend.onrender.com";
+
+document.getElementById("hamburger").addEventListener("click", async () => {
+   location = "/analitics";
+});
 
 async function sendCommand(command) {
    const data = {
