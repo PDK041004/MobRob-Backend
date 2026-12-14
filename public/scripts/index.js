@@ -1,4 +1,6 @@
-const API_BASE = "http://localhost:8000";
+// const API_BASE = "http://localhost:8000";
+const API_BASE = "https://mobrob-backend.onrender.com";
+
 async function sendCommand(command) {
    const data = {
       command: command,
