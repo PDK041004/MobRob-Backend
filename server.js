@@ -20,7 +20,7 @@ app.use(express.json());
 
 //Static files
 app.use("/", express.static(path.join(__dirname, "views")));
-app.use("/public", express.static(path.join(__dirname, "../..", "frontend/src/style_sheets/plain.css")));
+app.use("/public", express.static(path.join(__dirname, "style_sheets/plain.css")));
 
 app.use("/", require(path.join(__dirname, "routes", "root")));
 
