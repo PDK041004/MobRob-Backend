@@ -18,11 +18,14 @@
       <section class="controls">
          <div class="control-group">
             <label for="robotIdInput">Robot ID</label>
-            <input id="robotIdInput" type="text" value="r001" />
+            <!-- <input id="robotIdInput" type="text" value="r001" /> -->
+            <select id="robot-selector">
+               <option value="r001">Robot 1</option>
+            </select>
          </div>
 
          <div class="control-group">
-            <label for="rangeSelect">Time Milestone</label>
+            <label for="rangeSelect">Zoom</label>
             <select id="rangeSelect">
                <option value="7">Last 7 days</option>
                <option value="14">Last 14 days</option>
@@ -33,7 +36,7 @@
          </div>
 
          <div class="control-group">
-            <label for="sortSelect">Sort Order</label>
+            <label for="sortSelect">Sort</label>
             <select id="sortSelect">
                <option value="asc">Oldest to Newest (Chart flow)</option>
                <option value="desc">Newest to Oldest</option>
@@ -49,45 +52,48 @@
          </div>
       </section>
 
-    <section class="summary-grid">
-      <div class="stat-card">
-        <div class="label">Records in Range</div>
-        <div class="value" id="countStat">0</div>
-        <div class="sub" id="rangeLabelStat">Last 7 days</div>
-      </div>
-      <div class="stat-card">
-        <div class="label">Temperature (Avg / Max)</div>
-        <div class="value" id="tempStat">--</div>
-        <div class="sub" id="tempSub">°C</div>
-      </div>
-      <div class="stat-card">
-        <div class="label">Humidity (Avg / Max)</div>
-        <div class="value" id="humidityStat">--</div>
-        <div class="sub" id="humiditySub">%</div>
-      </div>
-      <div class="stat-card">
-        <div class="label">Distance (Avg / Min)</div>
-        <div class="value" id="distanceStat">--</div>
-        <div class="sub" id="distanceSub">cm</div>
-      </div>
-    </section>
+      <section class="summary-grid">
+         <div class="stat-card">
+            <div class="label">Records in Range</div>
+            <div class="value" id="countStat">0</div>
+            <div class="sub" id="rangeLabelStat">Last 7 days</div>
+         </div>
 
-    <section class="charts-grid">
-      <div class="chart-card">
-        <h2>Temperature (°C) Over Time</h2>
-        <div class="chart-wrapper"><canvas id="tempChart"></canvas></div>
-      </div>
+         <div class="stat-card">
+            <div class="label">Temperature (Avg / Max)</div>
+            <div class="value" id="tempStat">--</div>
+            <div class="sub" id="tempSub">°C</div>
+         </div>
 
-      <div class="chart-card">
-        <h2>Humidity (%) Over Time</h2>
-        <div class="chart-wrapper"><canvas id="humidityChart"></canvas></div>
-      </div>
+         <div class="stat-card">
+            <div class="label">Humidity (Avg / Max)</div>
+            <div class="value" id="humidityStat">--</div>
+            <div class="sub" id="humiditySub">%</div>
+         </div>
 
-      <div class="chart-card">
-        <h2>Distance (cm) Over Time</h2>
-        <div class="chart-wrapper"><canvas id="distanceChart"></canvas></div>
-      </div>
-    </section>
+         <div class="stat-card">
+            <div class="label">Distance (Avg / Min)</div>
+            <div class="value" id="distanceStat">--</div>
+            <div class="sub" id="distanceSub">cm</div>
+         </div>
+      </section>
+
+      <section class="charts-grid">
+         <div class="chart-card">
+            <h2>Temperature (°C) Over Time</h2>
+            <div class="chart-wrapper"><canvas id="tempChart"></canvas></div>
+         </div>
+
+         <div class="chart-card">
+            <h2>Humidity (%) Over Time</h2>
+            <div class="chart-wrapper"><canvas id="humidityChart"></canvas></div>
+         </div>
+
+         <div class="chart-card">
+            <h2>Distance (cm) Over Time</h2>
+            <div class="chart-wrapper"><canvas id="distanceChart"></canvas></div>
+         </div>
+      </section>
 
     <section class="table-card">
       <h2 style="margin-bottom: 12px; font-size: 1.05rem;">Filtered Telemetry Log</h2>
