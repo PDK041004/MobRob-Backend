@@ -29,9 +29,9 @@ async function getTelemetry() {
    const obj = await res.json();
    if(res.status !== 200) console.error("Error fetching telemetry:", obj.message);
    else {
-      document.getElementById("temperature-value").textContent =  `${obj.temperature}°C`;
-      document.getElementById("humidity-value").textContent = `${obj.humidity}%RH`;
-      document.getElementById("distance-value").textContent = `${obj.distance}cm`;
+      document.getElementById("temperature-value").textContent =  obj.temperature;
+      document.getElementById("humidity-value").textContent = obj.humidity;
+      document.getElementById("distance-value").textContent = obj.distance;
    } 
 }
 
