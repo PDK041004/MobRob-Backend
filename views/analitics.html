@@ -17,10 +17,10 @@
 
       <section class="controls">
          <div class="control-group">
-            <label for="robotIdInput">Robot ID</label>
+            <label for="robot-selector">Robot ID</label>
             <!-- <input id="robotIdInput" type="text" value="r001" /> -->
             <select id="robot-selector">
-               <option value="r001">Robot 1</option>
+               <option>r001</option>
             </select>
          </div>
 
@@ -115,14 +115,14 @@
   </div>
 
    <script>
-      // const API_BASE = "http://localhost:8000";
-      const API_BASE = "https://mobrob-backend.onrender.com";
+      const API_BASE = "http://localhost:8000";
+      // const API_BASE = "https://mobrob-backend.onrender.com";
 
       let allRecords = [];
       const charts = {};
 
       const apiBaseInput = document.getElementById("apiBaseInput");
-      const robotIdInput = document.getElementById("robotIdInput");
+      const robotIdInput = document.getElementById("robot-selector");
       const rangeSelect = document.getElementById("rangeSelect");
       const sortSelect = document.getElementById("sortSelect");
       const refreshBtn = document.getElementById("refreshBtn");

@@ -9,17 +9,17 @@ const telemetrySchema = new Schema({
    temperature: {
       type: String,
       required: true,
-      default: 'NaN°C'
+      default: "NaN"
    },
    humidity: {
       type: String,
       required: true,
-      default: 'NaN%RH'
+      default: "NaN"
    },
    distance: {
       type: String,
       required: true,
-      default: 'NaNcm'
+      default: "NaN"
    }
 }, {timestamps: true});
 

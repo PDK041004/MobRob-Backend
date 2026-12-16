@@ -1,5 +1,5 @@
 // const API_BASE = "http://localhost:8000";
-const API_BASE = "https://mobrob-backend.onrender.com";
+// const API_BASE = "https://mobrob-backend.onrender.com";
 
 document.getElementById("hamburger").addEventListener("click", async () => {
    location = "/analitics";
@@ -10,7 +10,7 @@ async function sendCommand(command) {
       command: command,
       robotId: document.getElementById("robot-selector").value
    }
-   const res = await fetch(`${API_BASE}/commands/send-command`, {
+   const res = await fetch(`/commands/send-command`, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify(data)
@@ -22,21 +22,21 @@ async function sendCommand(command) {
 let robotId = document.getElementById("robot-selector").value;
 
 async function getTelemetry() {
-   const res = await fetch(`${API_BASE}/telemetry/get-latest?robotId=${encodeURIComponent(robotId)}`, {
+   const res = await fetch(`/telemetry/get-latest?robotId=${encodeURIComponent(robotId)}`, {
       method: "GET",
       headers: { "Content-Type": "application/json" }
    });
    const obj = await res.json();
    if(res.status !== 200) console.error("Error fetching telemetry:", obj.message);
    else {
-      document.getElementById("humidity-value").textContent = obj.humidity;
-      document.getElementById("temperature-value").textContent = obj.temperature;
-      document.getElementById("distance-value").textContent = obj.distance;
+      document.getElementById("temperature-value").textContent =  `${obj.temperature}°C`;
+      document.getElementById("humidity-value").textContent = `${obj.humidity}%RH`;
+      document.getElementById("distance-value").textContent = `${obj.distance}cm`;
    } 
 }
 
 async function getState() {
-   const res = await fetch(`${API_BASE}/state/get-latest?robotId=${encodeURIComponent(robotId)}`, {
+   const res = await fetch(`/state/get-latest?robotId=${encodeURIComponent(robotId)}`, {
       method: "GET",
       headers: { "Content-Type": "application/json" }
    });
