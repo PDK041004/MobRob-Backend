@@ -10,7 +10,7 @@ async function sendCommand(command) {
       command: command,
       robotId: document.getElementById("robot-selector").value
    }
-   const res = await fetch(`${}/commands/send-command`, {
+   const res = await fetch(`/commands/send-command`, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify(data)
