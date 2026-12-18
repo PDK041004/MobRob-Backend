@@ -36,8 +36,8 @@
          </div>
 
          <div class="control-group">
-            <label for="sortSelect">Sort</label>
-            <select id="sortSelect">
+            <label for="sort-selector">Sort</label>
+            <select id="sort-selectort">
                <option value="asc">Oldest to Newest (Chart flow)</option>
                <option value="desc">Newest to Oldest</option>
             </select>
@@ -115,7 +115,7 @@
   </div>
 
    <script>
-      const API_BASE = "http://localhost:8000";
+      // const API_BASE = "http://localhost:8000";
       // const API_BASE = "https://mobrob-backend.onrender.com";
 
       let allRecords = [];
@@ -124,7 +124,7 @@
       const apiBaseInput = document.getElementById("apiBaseInput");
       const robotIdInput = document.getElementById("robot-selector");
       const rangeSelect = document.getElementById("rangeSelect");
-      const sortSelect = document.getElementById("sortSelect");
+      const sortSelect = document.getElementById("sort-selector");
       const refreshBtn = document.getElementById("refreshBtn");
       const returnBtn = document.getElementById("returnBtn");
       const statusMessage = document.getElementById("statusMessage");
@@ -242,9 +242,9 @@
                <tr>
                <td>${dateStr}</td>
                <td>${item.robotId ?? "-"}</td>
-               <td>${item.temperature ?? "NaN"}</td>
-               <td>${item.humidity ?? "NaN"}</td>
-               <td>${item.distance ?? "NaN"}</td>
+               <td>${item.temperature ?? "NaN"}°C</td>
+               <td>${item.humidity ?? "NaN"}%RH</td>
+               <td>${item.distance ?? "NaN"}cm</td>
                </tr>
             `;
          }).join("");
@@ -254,10 +254,11 @@
          const daysValue = rangeSelect.value;
          const sortOrder = sortSelect.value;
          const filtered = filterAndSortData(allRecords, daysValue, sortOrder);
+         const list = filterAndSortData(allRecords, daysValue, "desc");
 
          updateSummary(filtered, daysValue);
          updateCharts(filtered);
-         updateTable(filtered);
+         updateTable(list);
       }
 
       async function fetchTelemetries() {
