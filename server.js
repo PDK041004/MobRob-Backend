@@ -24,11 +24,11 @@ app.use("/public", express.static(path.join(__dirname, "public")));
 
 app.use("/", require(path.join(__dirname, "routes", "root")));
 
-app.use("/commands", require(path.join(__dirname, "routes", "api", "command")));
+app.use("/commands", require(path.join(__dirname, "routes", "apis", "command")));
 
-app.use("/telemetry", require(path.join(__dirname, "routes", "api", "telemetry")));
+app.use("/telemetry", require(path.join(__dirname, "routes", "apis", "telemetry")));
 
-app.use("/state", require(path.join(__dirname, "routes", "api", "state")));
+app.use("/state", require(path.join(__dirname, "routes", "apis", "state")));
 
 app.all("{*all}", (req, res) => {
    res.status(404);

@@ -168,10 +168,12 @@ button:hover {
 }
 
 .mode {
-   margin: 10px 0px;
+   width: 600px;
+   height: auto;
+   margin: 0;
    padding: 10px 10px;
    display: flex;
-   flex-direction: row;
+   flex-wrap: wrap;
    align-items: center;
    justify-content: space-between;
    background-color: #dcdcdc;
@@ -179,7 +181,7 @@ button:hover {
    border-radius: 16px;
    font-family: inherit;
    position: absolute;
-   top: 225px;
+   top: 240px;
    right: 60px;
 }
 
@@ -268,69 +270,145 @@ button:hover {
 
 @media screen and (max-width: 786px) {
    .container {
-      width: 768px;
-      height: 1240px;
+      width: 300px;
+      height: 575px;
+      border: 3px solid #818181;
    }
 
    .container > header {
-      width: 756px;
-      font-size: 24px;
+      width: 294px;
+      font-size: 18px;
    }
 
    .container > footer {
-      width: 756px;
+      width: 294px;
+      font-size: 12px;
+   }
+
+   button {
+      width: 25px;
+      height: 25px;
+      border: 3px solid #b7b7b7;
+      border-radius: 8px;
+      font-size: 14px;
+   }
+
+   button:hover {
+      border: 3px solid #666666;
    }
 
    .d-pad {
-      top: 330px;
+      padding: 5px 5px;
+      border: 3px solid #b7b7b7;
+      border-radius: 8px;
+      top: 320px;
       left: 10px;
    }
 
    .d-pad button {
-      width: 75px;
-      height: 75px;
-      font-size: 32px;
+      width: 35px;
+      height: 35px;
+      border: 3px solid #818181;
+      border-radius: 8px;
+      font-size: 12px;
+   }
+
+   .d-pad button:hover {
+      border: 3px solid #b5b5b5;
+      cursor: pointer;
    }
    
    .d-pad .middle-row > div {
-      width: 75px;
-      height: 75px;
+      width: 35px;
+      height: 35px;
+      margin: 0;
    }
 
    .status-display {
-      width: 330px;
-      top: 275px;
+      width: 275px;
+      margin: 0;
+      padding: 0;
+      border: 3px solid #b7b7b7;
+      border-radius: 8px;
+      top: 115px;
+      left: 10px;
    }
 
    .status-display div {
-      font-size: 16px;
+      margin: 5px 5px;
+      padding: 2px 5px;
+      border: 3px solid #333333;
+      border-radius: 8px;
+      font-size: 12px;
       font-weight: bold;
    }
 
    .mode {
-      width: 689px;
-      top: 170px;
+      width: 145px;
+      margin: 0;
+      padding: 4.2px 0px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      border: 3px solid #b7b7b7;
+      border-radius: 8px;
+      top: 320px;
+      right: 10px;
    }
 
    .mode button {
-      width: 200px;
-      font-size: 16px;
+      width: 100px;
+      margin: 5px 5px;
+      padding: 2px 5px;
+      border: 3px solid #818181;
+      border-radius: 8px;
+      font-size: 12px;
       font-weight: bold;
+   }
+
+   .mode button:hover {
+      border: 3px solid #b5b5b5;
+      cursor: pointer;
    }
 
    .mode select {
-      width: 400px;
-      font-size: 16px;
+      width: 100px;
+      margin: 5px 5px;
+      padding: 2px 5px;
+      border: 3px solid #818181;
+      border-radius: 8px;
+      font-size: 12px;
       font-weight: bold;
+   }
+
+   .mode select:hover {
+      border: 3px solid #b5b5b5;
+      cursor: pointer;
    }
 
    .speed-slider {
-      width: 689px;
-      top: 630px;
+      width: 275px;
+      margin: 0;
+      padding: 0;
+      border: 3px solid #b7b7b7;
+      border-radius: 8px;
+      top: 450px;
+      left: 10px;
    }
 
    .speed-slider div {
-      font-size: 16px;
+      margin: 5px 5px;
+      padding: 2px 5px;
+      border: 3px solid #333333;
+      border-radius: 8px;
+      font-size: 12px;
       font-weight: bold;
+   }
+
+   .speed-slider input[type="range"] {
+      width: auto;
+      height: auto;
+      margin: 5px 5px;
+      padding: 2px 5px;
    }
 }
