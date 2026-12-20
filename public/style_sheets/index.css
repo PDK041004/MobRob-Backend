@@ -1,62 +1,71 @@
 @import url('https://fonts.googleapis.com/css2?family=Merriweather:ital,opsz,wght@0,18..144,300..900;1,18..144,300..900&display=swap');
 
+:root {
+   --display-border-color: #b7b7b7;
+   --control-border-color-1: #818181;
+   --control-border-color-2: #666666;
+   --control-border-color-3: #b5b5b5;
+}
+
 * {
-  box-sizing: border-box;
-  margin: 0;
-  padding: 0;
+   box-sizing: border-box;
+   margin: 0;
+   padding: 0;
 }
 
 body {
-  margin: 0;
-  padding: 20px 20px;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  align-items: center;
-  background-color: #ffffff;
-  font-family: 'Merriweather', sans-serif;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
+   margin: 0;
+   padding: 20px 20px;
+   display: flex;
+   flex-direction: column;
+   justify-content: center;
+   align-items: center;
+   background-color: #ffffff;
+   font-family: 'Merriweather', sans-serif;
+   -webkit-font-smoothing: antialiased;
+   -moz-osx-font-smoothing: grayscale;
 }
 
 .container {
-  width: 1240px;
-  height: 1240px;
-  display: flex;
-  flex-direction: column;
-  background-color: #ffffff;
-  border: 5px solid #818181;
-  position: relative;
+   width: 1240px;
+   height: 1240px;
+   display: flex;
+   flex-direction: column;
+   background-color: #ffffff;
+   border: 5px solid var(--display-border-color);
+   border-radius: 16px;
+   position: relative;
 }
 
 .container > header {
-  width: 1230px;
-  height: auto;
-  margin: 0;
-  padding: 10px 0px;
-  background-color: #dcdcdc;
-  text-align: center;
-  font-size: 32px;
-  font-weight: bolder;
-  color: #303030;
-  /* position: absolute;
-  top: 0px;
-  z-index: 0; */
+   width: 1231.1px;
+   height: auto;
+   margin: 0;
+   padding: 10px 0px;
+   background-color: #dcdcdc;
+   border-top-left-radius: 11.6px;
+   border-top-right-radius: 11.6px;
+   text-align: center;
+   font-size: 32px;
+   font-weight: bolder;
+   color: #303030;
 }
 
 .container > footer {
-  width: 1230px;
-  height: auto;
-  margin: 0;
-  padding: 12px 10px;
-  background-color: #dcdcdc;
-  vertical-align: middle;
-  text-align: right;
-  font-size: 16px;
-  color: #616161;
-  position: absolute;
-  bottom: 0px;
-  z-index: 0;
+   width: 1231.1px;
+   height: auto;
+   margin: 0;
+   padding: 12px 10px;
+   background-color: #dcdcdc;
+   border-bottom-left-radius: 11.6px;
+   border-bottom-right-radius: 11.6px;
+   vertical-align: middle;
+   text-align: right;
+   font-size: 16px;
+   color: #616161;
+   position: absolute;
+   bottom: 0px;
+   z-index: 0;
 }
 
 .container > .content {
@@ -73,16 +82,17 @@ button {
   margin: 10px 10px;
   padding: 0;
   background-color: inherit;
-  border: 5px solid #818181;
+  border: 5px solid var(--control-border-color-1);
   border-radius: 16px;
   vertical-align: middle;
+  transition: all 0.25s ease-in-out;
   text-align: center;
   font-size: 40px;
   font-weight: bolder;
 }
 
 button:hover {
-  border: 5px solid #666666;
+  border: 5px solid var(--control-border-color-2);
 }
 
 .d-pad {
@@ -106,10 +116,10 @@ button:hover {
    margin: 0px 0px;
    padding: 0px 0px;
    background-image: linear-gradient(45deg, #333333, #111111);
-   border: 5px solid #818181;
+   border: 5px solid var(--control-border-color-1);
    border-radius: 16px;
    vertical-align: middle;
-   transition: all 0.75s ease-in-out;
+   transition: all 0.25s ease-in-out;
    font-size: 64px;
    font-weight: bolder;
    text-align: center;
@@ -118,7 +128,7 @@ button:hover {
 
 .d-pad button:hover {
    background-image: linear-gradient(45deg, #767676, #404040);
-   border: 5px solid #b5b5b5;
+   border: 5px solid var(--control-border-color-3);
    cursor: pointer;
 }
 
@@ -144,7 +154,7 @@ button:hover {
    margin-top: 20px;
    padding: 10px 10px;
    background-color: #dcdcdc;
-   border: 5px solid #b7b7b7;
+   border: 5px solid var(--display-border-color);
    border-radius: 16px;
    font-size: 16px;
    color: #616161;
@@ -177,7 +187,7 @@ button:hover {
    align-items: center;
    justify-content: space-between;
    background-color: #dcdcdc;
-   border: 5px solid #b7b7b7;
+   border: 5px solid var(--display-border-color);
    border-radius: 16px;
    font-family: inherit;
    position: absolute;
@@ -191,8 +201,9 @@ button:hover {
    margin: 10px 20px;
    padding: 10px 10px;
    background-image: linear-gradient(45deg, #333333, #111111);
-   border: 5px solid #818181;
+   border: 5px solid var(--control-border-color-1);
    border-radius: 16px;
+   transition: all 0.25s ease-in-out;
    text-align: center;
    font-family: inherit;
    font-size: 24px;
@@ -203,7 +214,7 @@ button:hover {
 
 .mode button:hover {
    background-image: linear-gradient(45deg, #767676, #404040);
-   border: 5px solid #b5b5b5;
+   border: 5px solid var(--control-border-color-3);
    cursor: pointer;
 }
 
@@ -215,12 +226,12 @@ button:hover {
    background-image: linear-gradient(45deg, #333333, #111111);
    border: 5px solid #818181;
    border-radius: 16px;
+   transition: all 0.25s ease-in-out;
    text-align: center;
    font-family: inherit;
    font-size: 24px;
    font-weight: bolder;
    color: #ffffff;
-   transition: 0.25s;
 }
 
 .mode select:hover {
@@ -243,7 +254,7 @@ button:hover {
    font-size: 16px;
    color: #616161;
    position: absolute;
-   top: 775px;
+   top: 763px;
    right: 40px;
 }
 
@@ -268,38 +279,44 @@ button:hover {
    padding: 5px 5px;
 }
 
+/* Mobile display adjustment */
 @media screen and (max-width: 786px) {
    .container {
       width: 300px;
       height: 575px;
-      border: 3px solid #818181;
+      border: 3px solid var(--display-border-color);
+      border-radius: 8px;
    }
 
    .container > header {
-      width: 294px;
+      width: 294.3px;
+      border-top-left-radius: 5px;
+      border-top-right-radius: 5px;
       font-size: 18px;
    }
 
    .container > footer {
-      width: 294px;
+      width: 294.3px;
+      border-bottom-left-radius: 5px;
+      border-bottom-right-radius: 5px;
       font-size: 12px;
    }
 
    button {
       width: 25px;
       height: 25px;
-      border: 3px solid #b7b7b7;
+      border: 3px solid var(--control-border-color-1);
       border-radius: 8px;
       font-size: 14px;
    }
 
    button:hover {
-      border: 3px solid #666666;
+      border: 3px solid var(--control-border-color-2);
    }
 
    .d-pad {
       padding: 5px 5px;
-      border: 3px solid #b7b7b7;
+      border: 3px solid var(--display-border-color);
       border-radius: 8px;
       top: 320px;
       left: 10px;
@@ -327,10 +344,10 @@ button:hover {
    .status-display {
       width: 275px;
       margin: 0;
-      padding: 0;
+      padding: 5px 0px;
       border: 3px solid #b7b7b7;
       border-radius: 8px;
-      top: 115px;
+      top: 110px;
       left: 10px;
    }
 
