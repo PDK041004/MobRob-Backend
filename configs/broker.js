@@ -50,7 +50,7 @@ mqttClient.on("reconnect", () => {
 });
 
 /* <========== MQTT Message Callback ==========> */
-mqttClient.on('message', async (topic, payload) => {
+mqttClient.on("message", async (topic, payload) => {
    
    const tokens = topic.split('/');
    const robotId = tokens[1] || 'unknown';

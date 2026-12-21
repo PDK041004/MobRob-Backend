@@ -15,7 +15,7 @@ const getLatestTelemetry = async (req, res) => {
 const getAllTelemetries = async (req, res) => {
    const { robotId } = req.query;
    try {
-      const telemetriesList = await Telemetry.find({ robotId: robotId }).sort({ createdAt: -1 }).exec();
+      const telemetriesList = await Telemetry.find({ robotId }).sort({ createdAt: -1 }).exec();
       res.status(200).json(telemetriesList);
    } catch (error) {
       console.error(error);
